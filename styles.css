@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+:root{font-family:Arial,Helvetica,sans-serif;color:#111}
+body{margin:0;background:#eef0f3;padding:22px}
+.app{max-width:1100px;margin:0 auto}
+.editor{background:#fff;border:1px solid #d5d9df;border-radius:10px;padding:18px;margin:0 auto 20px;box-shadow:0 3px 14px #0000000b}
+.editor-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 4px}.editor p{margin:0;color:#626b75;font-size:13px}
+.actions{display:flex;gap:8px}
+button{border:0;border-radius:6px;padding:10px 15px;background:#1f2937;color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#e8ebef;color:#222}
+details{border-top:1px solid #e5e7eb;padding:10px 0}
+summary{font-weight:700;cursor:pointer}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+label{font-size:12px;color:#454b53;display:flex;flex-direction:column;gap:4px}
+input{width:100%;min-width:0;border:1px solid #cbd1d8;border-radius:5px;padding:7px 8px;font:13px Arial}
+.paper-wrap{overflow:auto}
+.payslip{position:relative;width:866px;height:576px;background:white;border:1px solid #111;padding:0 148px 0 8px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.15}
+.top-title{height:28px;border-bottom:1px solid #111;text-align:center;font-weight:700;font-size:21px;line-height:27px;white-space:nowrap}
+.company-block{height:54px;border-bottom:1px solid #111;display:flex;justify-content:space-between;padding:2px 0 3px;gap:8px}
+.company-left,.company-right{display:flex;flex-direction:column;gap:2px}
+.company-left{flex:1}.company-left strong{font-size:12px}
+.company-right{text-align:right;min-width:210px}
+.company-right strong{font-size:11px}
+.employee-block{height:65px;border-bottom:1px solid #111;display:grid;grid-template-columns:59% 41%;padding:3px 4px 2px;gap:8px}
+.employee-main,.employee-side{min-width:0}
+.mini-head{display:flex;justify-content:flex-start;gap:12px;color:#333;margin-bottom:3px}
+.employee-main>strong{display:block;font-size:11px;white-space:nowrap}
+.job-line{font-size:10px;margin-top:3px}
+.employee-side{text-align:center;font-size:10px}
+.employee-side .mini-head{justify-content:space-around}
+.employee-side strong{display:block;font-size:10px;white-space:nowrap}
+.table-area{height:285px}
+.earnings-table{width:100%;height:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.c-code{width:45px}.c-ref{width:80px}.c-money{width:110px}
+.earnings-table th,.earnings-table td{border-left:1px solid #111;border-right:1px solid #111;padding:3px 5px}
+.earnings-table th{height:23px;border-top:1px solid #111;border-bottom:1px solid #111;font-size:12px;text-align:center;white-space:nowrap}
+.earnings-table th:nth-child(2){text-align:left}
+.earnings-table td{height:22px}
+.earnings-table tbody tr:nth-child(even){background:#dcdcdc}
+.earnings-table tbody tr:first-child{height:24px}
+.right{text-align:right}
+.bottom-area{height:67px;border-top:1px solid #111;display:grid;grid-template-columns:68% 32%}
+.notice{display:flex;flex-direction:column;justify-content:space-between;padding:3px 4px 2px;font-size:11px}
+.admission{white-space:nowrap;font-size:11px}
+.totals{border-left:1px solid #111;display:flex;flex-direction:column}
+.total-row{height:39px;display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:right;padding:0 7px;font-size:12px}
+.net-row{border-top:1px solid #111;display:flex;justify-content:space-between;padding:5px 7px;font-size:12px;white-space:nowrap}
+.bases{height:38px;border-top:1px solid #111;display:grid;grid-template-columns:repeat(6,1fr);text-align:center;padding-top:3px;font-size:11px}
+.bases span{display:inline-block;margin-top:2px}
+.footer{height:27px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;font-size:11px}
+.brand{display:flex;align-items:center;gap:18px}.brand b{font-size:15px;color:#333}.brand b span{color:#a6b6c6}.brand small{font-size:11px}
+.receipt-side{position:absolute;right:0;top:0;width:130px;height:100%;border-left:1px solid #111;border-right:1px solid #111;display:flex;flex-direction:column;align-items:center}
+.receipt-text{position:absolute;left:10px;top:20px;height:325px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.3px;text-align:center}
+.signature{position:absolute;right:10px;top:20px;height:325px;width:1px;border-left:1px solid #111}
+.signature span{position:absolute;left:8px;top:0;height:325px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;white-space:nowrap}
+.date-sign{position:absolute;bottom:60px;right:10px;height:125px;width:1px;border-left:1px solid #111}
+.date-sign span{position:absolute;left:-24px;top:56px;white-space:nowrap;transform:rotate(-25deg)}
+.date-sign b{position:absolute;left:8px;top:55px;writing-mode:vertical-rl;font-size:12px}
+.hint{text-align:center;color:#606975;font-size:12px}
+@media(max-width:900px){body{padding:10px}.paper-wrap{padding-bottom:8px}.editor-head{align-items:flex-start;flex-direction:column}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@page{size:229mm 152mm;margin:0}
+@media print{
+ body{padding:0;margin:0;background:#fff}
+ .editor,.hint,.no-print{display:none!important}
+ .app,.paper-wrap{margin:0;padding:0;max-width:none;overflow:visible}
+ .payslip{width:229mm;height:152mm;transform-origin:top left;border:1px solid #111;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

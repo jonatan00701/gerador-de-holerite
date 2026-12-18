@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de Holerite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="editor no-print">
+      <div class="editor-head">
+        <div><h1>Gerador de holerite</h1><p>Edite os dados e confira a prévia antes de imprimir.</p></div>
+        <div class="actions">
+          <button type="button" id="clearBtn" class="secondary">Limpar campos</button>
+          <button type="button" id="printBtn">Imprimir / Salvar PDF</button>
+        </div>
+      </div>
+      <form id="dataForm">
+        <details open>
+          <summary>Empresa e período</summary>
+          <div class="fields">
+            <label>Razão social<input name="company" value=""></label>
+            <label>CNPJ<input name="cnpj" value=""></label>
+            <label>Endereço<input name="address" value=""></label>
+            <label>CEP / Cidade / UF<input name="city" value=""></label>
+            <label>Nº<input name="pageNo" value=""></label>
+            <label>Período<input name="period" value=""></label>
+          </div>
+        </details>
+        <details open>
+          <summary>Funcionário</summary>
+          <div class="fields">
+            <label>Código<input name="code" value=""></label>
+            <label>Nome<input name="employee" value=""></label>
+            <label>CPF<input name="cpf" value=""></label>
+            <label>RG<input name="rg" value=""></label>
+            <label>H. mês<input name="monthHours" value=""></label>
+            <label>H. semana<input name="weekHours" value=""></label>
+            <label>Função<input name="job" value=""></label>
+            <label>Local / Tomador<input name="location" value=""></label>
+            <label>Centro de custo<input name="costCenter" value=""></label>
+            <label>Tomador<input name="taker" value=""></label>
+            <label>Obra / local<input name="worksite" value=""></label>
+          </div>
+        </details>
+        <details open>
+          <summary>Lançamento e valores</summary>
+          <div class="fields">
+            <label>Código do evento<input name="eventCode" value=""></label>
+            <label>Descrição<input name="description" value=""></label>
+            <label>Referência<input name="reference" value=""></label>
+            <label>Vencimentos<input name="earnings" value=""></label>
+            <label>Descontos<input name="discounts" value=""></label>
+            <label>Valor líquido<input name="net" value=""></label>
+            <label>Admissão<input name="admission" value=""></label>
+            <label>Nro. PIS/CI<input name="pis" value=""></label>
+            <label>Dependentes SF<input name="sf" value=""></label>
+            <label>IR<input name="ir" value=""></label>
+            <label>Salário base<input name="salaryBase" value=""></label>
+            <label>Sal. contr. INSS<input name="inssBase" value=""></label>
+            <label>Base cálc. FGTS<input name="fgtsBase" value=""></label>
+            <label>FGTS do mês<input name="fgtsMonth" value=""></label>
+            <label>Base cálc. IRRF<input name="irrfBase" value=""></label>
+            <label>Faixa IRRF<input name="irrfBand" value=""></label>
+            <label>Data de emissão<input name="issueDate" value=""></label>
+          </div>
+        </details>
+      </form>
+    </section>
+
+    <section class="paper-wrap">
+      <article class="payslip" id="payslip" aria-label="Recibo de pagamento de salário">
+        <header class="top-title">RECIBO DE PAGAMENTO DE SALÁRIO</header>
+        <section class="company-block">
+          <div class="company-left">
+            <strong data-field="company"></strong>
+            <span data-field="address"></span>
+            <span data-field="city"></span>
+          </div>
+          <div class="company-right">
+            <span>CNPJ: <b data-field="cnpj"></b></span>
+            <span>Nº: <b data-field="pageNo"></b>　 Folha: 1/1</span>
+            <strong>PER: <span data-field="period"></span></strong>
+          </div>
+        </section>
+
+        <section class="employee-block">
+          <div class="employee-main">
+            <div class="mini-head"><span>Código</span><span>Nome do Funcionário</span></div>
+            <strong><span data-field="code"></span> - <span data-field="employee"></span></strong>
+            <strong>CPF:<span data-field="cpf"></span> RG:<span data-field="rg"></span> H.MES:<span data-field="monthHours"></span> H.SEMANA:<span data-field="weekHours"></span></strong>
+            <div class="job-line">Função:　<span data-field="job"></span></div>
+          </div>
+          <div class="employee-side">
+            <div class="mini-head"><span>Local/Tomador</span><span>Centro de Custo</span></div>
+            <div><span data-field="location"></span>　 <span data-field="costCenter"></span></div>
+            <strong data-field="taker"></strong>
+            <strong data-field="worksite"></strong>
+          </div>
+        </section>
+
+        <section class="table-area">
+          <table class="earnings-table">
+            <colgroup><col class="c-code"><col><col class="c-ref"><col class="c-money"><col class="c-money"></colgroup>
+            <thead><tr><th>Cod</th><th>Descrição</th><th>Referência</th><th>Vencimentos</th><th>Descontos</th></tr></thead>
+            <tbody>
+              <tr class="first-row"><td data-field="eventCode"></td><td data-field="description"></td><td class="right" data-field="reference"></td><td class="right" data-field="earnings"></td><td class="right" data-field="discounts"></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="bottom-area">
+          <div class="notice">
+            <div data-field="notice"></div>
+            <div class="admission">Admissão: <b data-field="admission"></b>　 Nro.PIS/CI: <b data-field="pis"></b>　 DEP. SF: <b data-field="sf"></b>　 IR: <b data-field="ir"></b></div>
+          </div>
+          <div class="totals">
+            <div class="total-row"><b data-field="earnings"></b><b data-field="discounts"></b></div>
+            <div class="net-row"><strong>Valor Líquido:</strong><strong data-field="net"></strong></div>
+          </div>
+        </section>
+
+        <section class="bases">
+          <div>Salário Base<br><span data-field="salaryBase"></span></div>
+          <div>Sal.Contr.INSS<br><span data-field="inssBase"></span></div>
+          <div>Base Cálc.FGTS<br><span data-field="fgtsBase"></span></div>
+          <div>FGTS do Mês<br><span data-field="fgtsMonth"></span></div>
+          <div>Base Cálc.IRRF<br><span data-field="irrfBase"></span></div>
+          <div>Faixa IRRF<br><span data-field="irrfBand"></span></div>
+        </section>
+        <footer class="footer">
+          <div class="brand"></div>
+          <div data-field="issueDate"></div>
+        </footer>
+
+        <aside class="receipt-side">
+          <div class="receipt-text">DECLARO TER RECEBIDO A IMPORTÂNCIA LÍQUIDA DISCRIMINADA NESTE RECIBO</div>
+          <div class="signature"><span>ASSINATURA DO COLABORADOR</span></div>
+          <div class="date-sign"><span> /　 / </span><b>DATA</b></div>
+        </aside>
+      </article>
+    </section>
+    <p class="hint no-print">Dica: use “Imprimir / Salvar PDF” e selecione orientação paisagem, se necessário. O painel de edição não será impresso.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
